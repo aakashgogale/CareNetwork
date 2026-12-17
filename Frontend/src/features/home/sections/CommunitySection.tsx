@@ -33,18 +33,22 @@ const layout = [
 
 function TileCard({ tile }: { tile: CommunityTile }) {
   return (
-    <figure className="group rounded-btn bg-sand relative overflow-hidden">
+    <Link
+      aria-label={`${tile.name}, ${tile.role}. View profile`}
+      className="group rounded-btn bg-sand relative block overflow-hidden"
+      to={`/caregivers/${tile.providerId}`}
+    >
       <img
-        alt={`${tile.name}, ${tile.role}`}
+        alt=""
         className="ease-out-expo aspect-[3/4] w-full object-cover transition-transform duration-1000 group-hover:scale-105"
         loading="lazy"
         src={tile.image}
       />
-      <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-black/0 p-3 pt-10 text-white">
+      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-black/0 p-3 pt-10 text-white">
         <span className="block text-[0.9rem]">{tile.name}</span>
         <Subheading className="text-white/75">{tile.role}</Subheading>
-      </figcaption>
-    </figure>
+      </span>
+    </Link>
   )
 }
 

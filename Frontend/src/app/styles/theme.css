@@ -85,6 +85,23 @@
     /* Even line lengths when a heading wraps on narrow screens (no orphaned last word). */
     text-wrap: balance;
   }
+  /* Fieldsets default to min-content width, which lets scrollable rows (e.g. date strips) burst their card. */
+  .gl fieldset {
+    min-width: 0;
+  }
+}
+
+/*
+ * Text fields in the new UI draw their own focus ring (border + soft shadow).
+ * Unlayered so it outranks the legacy global :focus-visible outline in site.css.
+ */
+.gl
+  :is(
+    input:not([type='checkbox'], [type='radio'], [type='range']),
+    select,
+    textarea
+  ):focus-visible {
+  outline: none;
 }
 
 /*

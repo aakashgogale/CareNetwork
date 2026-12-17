@@ -1,5 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 
+import { FeaturedCaregivers } from '@/features/marketplace/components/FeaturedCaregivers'
+import { isServiceSlug } from '@/features/marketplace/lib/catalog'
 import { FAQList } from '@/shared/components/FAQList'
 import { SectionHeading } from '@/shared/components/SectionHeading'
 import { ServiceCard } from '@/shared/components/ServiceCard'
@@ -71,6 +73,9 @@ export function CareServicesPage() {
             </div>
           </div>
         </section>
+        {isServiceSlug(selectedService.slug) && (
+          <FeaturedCaregivers service={selectedService.slug} />
+        )}
         <section className="section faq-section">
           <div className="faq-grid container">
             <div className="faq-intro">

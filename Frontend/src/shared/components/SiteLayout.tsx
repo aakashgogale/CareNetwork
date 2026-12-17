@@ -1,10 +1,13 @@
 import { MotionConfig } from 'framer-motion'
 import { useLocation } from 'react-router-dom'
 
+import { DemoPanel } from '@/features/marketplace/components/DemoPanel'
+import { GlobalSearch } from '@/features/marketplace/components/search/GlobalSearch'
 import { RouteTransition } from '@/shared/components/RouteTransition'
 import { SiteFooter } from '@/shared/components/SiteFooter'
 import { SiteHeader } from '@/shared/components/SiteHeader'
 import { SmoothScroll } from '@/shared/scroll/SmoothScrollProvider'
+import { Toaster } from '@/shared/ui/Toaster'
 
 export function SiteLayout() {
   const { pathname } = useLocation()
@@ -30,6 +33,10 @@ export function SiteLayout() {
         </main>
         {!isCareLanding && <SiteFooter />}
       </div>
+      {/* Site-wide overlays: search palette, demo-mode panel, notifications */}
+      <GlobalSearch />
+      <DemoPanel />
+      <Toaster />
     </MotionConfig>
   )
 }

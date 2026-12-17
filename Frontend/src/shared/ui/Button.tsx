@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react'
+import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
 import { Icon } from '@/shared/components/Icon'
 import type { Tone } from '@/shared/constants/services'
 import { toneClasses } from '@/shared/ui/tones'
 
-type Variant = 'dark' | 'light' | 'tone'
+type Variant = 'dark' | 'light' | 'outline' | 'tone'
 
 type ButtonLinkProps = {
   to: string
@@ -19,6 +19,17 @@ type ButtonLinkProps = {
 const variants: Record<Exclude<Variant, 'tone'>, string> = {
   dark: 'bg-charcoal text-white hover:bg-black',
   light: 'bg-white text-heading hover:bg-cream-dark',
+  outline:
+    'border border-stroke bg-transparent text-heading hover:border-heading hover:bg-white',
+}
+
+const baseButton =
+  'group rounded-btn ease-out-expo inline-flex items-center justify-center gap-2 px-6 py-3 text-[0.95rem] leading-none whitespace-nowrap transition-[background-color,border-color,color,scale] duration-300 active:scale-[0.97]'
+
+function colorFor(variant: Variant, tone: Tone) {
+  return variant === 'tone'
+    ? `${toneClasses[tone].solid} ${toneClasses[tone].hover}`
+    : variants[variant]
 }
 
 /** Small, near-square solid button used throughout the site. */
@@ -30,19 +41,58 @@ export function ButtonLink({
   arrow = false,
   className = '',
 }: ButtonLinkProps) {
-  const color =
-    variant === 'tone'
-      ? `${toneClasses[tone].solid} ${toneClasses[tone].hover}`
-      : variants[variant]
-
   return (
     <Link
-      className={`group rounded-btn ease-out-expo inline-flex items-center justify-center gap-2 px-6 py-3 text-[0.95rem] leading-none whitespace-nowrap transition-[background-color,color,scale] duration-300 active:scale-[0.97] ${color} ${className}`}
+      className={`${baseButton} ${colorFor(variant, tone)} ${className}`}
       to={to}
     >
       {arrow && <ArrowGlyph />}
       <RollText>{children}</RollText>
     </Link>
+  )
+}
+
+type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
+  children: ReactNode
+  variant?: Variant
+  tone?: Tone
+  /** Shows a spinner, keeps the width, and blocks repeat submits. */
+  loading?: boolean
+}
+
+/** The same button as ButtonLink, for actions and form submits. */
+export function Button({
+  children,
+  variant = 'dark',
+  tone = 'sage',
+  loading = false,
+  disabled,
+  className = '',
+  type = 'button',
+  ...props
+}: ButtonProps) {
+  return (
+    <button
+      aria-busy={loading || undefined}
+      className={`${baseButton} ${colorFor(variant, tone)} relative disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100 ${className}`}
+      disabled={disabled || loading}
+      type={type}
+      {...props}
+    >
+      <span
+        className={`inline-flex items-center gap-2 ${loading ? 'invisible' : ''}`}
+      >
+        <RollText>{children}</RollText>
+      </span>
+      {loading && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 grid place-items-center"
+        >
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-r-transparent" />
+        </span>
+      )}
+    </button>
   )
 }
 

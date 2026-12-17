@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 
+import { TryCaregiverDemo } from '@/features/marketplace/components/TryCaregiverDemo'
+
 export function JoinCaregiversPage() {
   return (
     <section className="process-hero">
@@ -13,9 +15,12 @@ export function JoinCaregiversPage() {
             Meet families looking for thoughtful, reliable support. Share your
             experience and start meaningful conversations.
           </p>
-          <Link className="button button-primary" to="/contact">
-            Connect with our team <span aria-hidden="true">&rarr;</span>
-          </Link>
+          <div className="hero-actions">
+            <Link className="button button-primary" to="/contact">
+              Connect with our team <span aria-hidden="true">&rarr;</span>
+            </Link>
+            <TryCaregiverDemo className="button button-outline" />
+          </div>
         </div>
         <div className="process-photo">
           <img

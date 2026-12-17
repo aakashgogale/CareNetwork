@@ -2,6 +2,10 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 
+import {
+  HeaderAccountLink,
+  HeaderSearchButton,
+} from '@/features/marketplace/components/HeaderActions'
 import { Icon, type IconName } from '@/shared/components/Icon'
 import { Logo } from '@/shared/components/Logo'
 import { careServices } from '@/shared/constants/services'
@@ -282,13 +286,8 @@ export function SiteHeader() {
               </Fragment>
             ))}
           </nav>
-          <Link
-            className="flex items-center gap-2 bg-[#262626] px-6 text-[0.9rem] transition-colors hover:bg-black"
-            to="/account"
-          >
-            <Icon name="user" size={14} />
-            Login
-          </Link>
+          <HeaderSearchButton variant="desktop" />
+          <HeaderAccountLink variant="desktop" />
         </div>
         <div onMouseEnter={() => activeMenu && openNow(activeMenu.id)}>
           <AnimatePresence mode="wait">
@@ -300,33 +299,31 @@ export function SiteHeader() {
       {/* Mobile & tablet: full-width bar */}
       <div
         className={`data-[scrolled=true]:bg-charcoal/95 fixed inset-x-0 top-0 z-50 flex h-14 items-center justify-between px-4 text-white transition-colors duration-500 data-[scrolled=true]:bg-none data-[scrolled=true]:backdrop-blur-xl lg:hidden ${
-          mobileOpen
+          // Solid on inner pages: their light canvas gives the white logo no contrast.
+          mobileOpen || location.pathname !== '/'
             ? 'bg-charcoal/95 bg-none backdrop-blur-xl'
             : 'bg-gradient-to-b from-black/45 to-black/0'
         }`}
         ref={mobileBar}
       >
-        <button
-          aria-controls="mobile-menu"
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          className="-ml-2 grid h-10 w-10 place-items-center"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          type="button"
-        >
-          <Icon name={mobileOpen ? 'close' : 'menuTwo'} size={22} />
-        </button>
+        <div className="-ml-2 flex items-center">
+          <button
+            aria-controls="mobile-menu"
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            className="grid h-10 w-10 place-items-center"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            type="button"
+          >
+            <Icon name={mobileOpen ? 'close' : 'menuTwo'} size={22} />
+          </button>
+          <HeaderSearchButton variant="mobile" />
+        </div>
         <Logo
           className="absolute left-1/2 -translate-x-1/2 py-3 max-[359px]:text-[1.15rem]"
           light
         />
-        <Link
-          className="-mr-2 flex items-center gap-1.5 self-stretch px-2 text-[0.9rem]"
-          to="/account"
-        >
-          <Icon name="user" size={14} />
-          Login
-        </Link>
+        <HeaderAccountLink variant="mobile" />
       </div>
 
       <AnimatePresence>

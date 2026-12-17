@@ -209,37 +209,49 @@ export const ctas = {
   },
 }
 
-export type CommunityTile = { name: string; role: string; image: string }
+/** `providerId` links the tile to the caregiver's (demo) profile. */
+export type CommunityTile = {
+  name: string
+  role: string
+  image: string
+  providerId: string
+}
 
-/** Illustrative caregiver portraits for the community section. Replace with real members. */
+/** Illustrative caregiver portraits for the community section; each matches a simulated demo profile. */
 export const communityTiles: CommunityTile[] = [
   {
     name: 'Maria L.',
+    providerId: 'maria-l',
     role: 'Nanny · West Hartford',
     image: photo('1580489944761-15a19d654956', 600, 800),
   },
   {
     name: 'Danielle R.',
+    providerId: 'danielle-r',
     role: 'Senior companion · Glastonbury',
     image: photo('1573497019940-1c28c88b4f3e', 600, 800),
   },
   {
     name: 'Aisha K.',
+    providerId: 'aisha-k',
     role: 'Tutor · Windsor',
     image: photo('1531123897727-8f129e1688ce', 600, 800),
   },
   {
     name: 'Hannah P.',
+    providerId: 'hannah-p',
     role: 'Pet sitter · Springfield',
     image: photo('1438761681033-6461ffad8d80', 600, 800),
   },
   {
     name: 'Grace T.',
+    providerId: 'grace-t',
     role: 'Babysitter · Albany',
     image: photo('1494790108377-be9c29b29330', 600, 800),
   },
   {
     name: 'Mei S.',
+    providerId: 'mei-s',
     role: 'Housekeeper · New Haven',
     image: photo('1534528741775-53994a69daeb', 600, 800),
   },

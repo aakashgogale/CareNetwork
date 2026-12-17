@@ -11,12 +11,14 @@ import { SiteLayout } from '@/shared/components/SiteLayout'
 const pages = {
   careServices: () => import('@/features/care/pages/CareServicesPage'),
   findCareLanding: () => import('@/features/care/pages/FindCareLandingPage'),
-  findCare: () => import('@/features/care/pages/FindCarePage'),
+  search: () => import('@/features/marketplace/pages/SearchPage'),
+  provider: () => import('@/features/marketplace/pages/ProviderPage'),
+  booking: () => import('@/features/marketplace/pages/BookingPage'),
   howItWorks: () => import('@/features/company/pages/HowItWorksPage'),
   about: () => import('@/features/company/pages/AboutPage'),
   resources: () => import('@/features/company/pages/ResourcesPage'),
   contact: () => import('@/features/company/pages/ContactPage'),
-  account: () => import('@/features/company/pages/AccountPage'),
+  account: () => import('@/features/marketplace/pages/AccountPage'),
   joinCaregivers: () => import('@/features/company/pages/JoinCaregiversPage'),
   notFound: () => import('@/features/company/pages/NotFoundPage'),
 }
@@ -48,7 +50,15 @@ export const router = createBrowserRouter([
       },
       {
         path: '/find-care/search',
-        lazy: page(pages.findCare, (m) => m.CareSearchPage),
+        lazy: page(pages.search, (m) => m.SearchPage),
+      },
+      {
+        path: '/caregivers/:providerId',
+        lazy: page(pages.provider, (m) => m.ProviderPage),
+      },
+      {
+        path: '/bookings/:bookingId',
+        lazy: page(pages.booking, (m) => m.BookingPage),
       },
       {
         path: '/how-it-works',

@@ -1,0 +1,108 @@
+@theme {
+  /* Typography: Geist / Geist Mono are free stand-ins for the reference's grotesk + mono pairing. */
+  --font-sans: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-logo: 'Fraunces', Georgia, serif;
+
+  /* Neutrals */
+  --color-cream: #fffef8;
+  --color-cream-dark: #f8f7f0;
+  --color-sand: #f3ecdf;
+  --color-charcoal: #323232;
+  --color-heading: #222222;
+  --color-body: #54514a;
+  --color-stroke: #d6d6d6;
+
+  /* Category tones: one solid + one soft tint per care service */
+  --color-sage: #6a835e;
+  --color-sage-soft: #f8f9ec;
+  --color-clay: #c89a77;
+  --color-clay-soft: #f5f2e5;
+  --color-teal: #60949d;
+  --color-teal-soft: #e4edea;
+  --color-rust: #a8573e;
+  --color-rust-soft: #fae7db;
+  --color-plum: #8a6a86;
+  --color-plum-soft: #f3eaf1;
+  --color-ochre: #a8893f;
+  --color-ochre-soft: #f7f0dc;
+
+  /* Shape */
+  --radius-btn: 0.15rem;
+  --radius-card: 0.6rem;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Looping animations run in CSS (compositor thread): no JavaScript per frame. */
+  --animate-marquee: marquee var(--marquee-duration, 18s) linear infinite;
+  --animate-bob: bob var(--bob-duration, 6s) ease-in-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  @keyframes bob {
+    50% {
+      transform: translate3d(0, -14px, 0) rotate(6deg);
+    }
+  }
+
+  --breakpoint-xs: 30rem;
+
+  /* Legacy tokens still used by site.css on the inner pages */
+  --color-canvas: #fffef8;
+  --color-paper: #fffefa;
+  --color-ink: #18332f;
+  --color-brand: #21675a;
+  --color-brand-dark: #164a42;
+  --color-brand-foreground: #ffffff;
+  --color-muted: #edf1eb;
+  --color-muted-foreground: #66736c;
+  --color-accent: #eea15f;
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+  }
+  body {
+    background: var(--color-cream);
+  }
+  .gl {
+    color: var(--color-heading);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  .gl h1,
+  .gl h2,
+  .gl h3,
+  .gl h4 {
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    /* Even line lengths when a heading wraps on narrow screens (no orphaned last word). */
+    text-wrap: balance;
+  }
+}
+
+/*
+ * Fluid sizing.
+ * --fluid is 1vw, frozen at 1920px, so viewport-scaled type never outgrows the
+ * capped layout on ultra-wide screens. `text-vw-[5.2]` = 5.2 of those units.
+ */
+:root {
+  --fluid: min(1vw, 19.2px);
+}
+
+@utility text-vw-* {
+  font-size: calc(var(--fluid) * --value([number]));
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
